@@ -6,9 +6,10 @@ function g
 
   # --add
   if set -q _flag_add
-    set -l key (basename $PWD)
-    set -l value (pwd | sed -e "s#"$HOME"/##")
-    echo "$key = $value" | tee -a $config
+    set -l value (string replace $HOME/ "" $PWD)
+    set -l key (basename $value)
+    printf "%s = %s\n" $key $value >> $config
+    $EDITOR $config -c "normal G"
     return
   end
 
