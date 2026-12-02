@@ -91,6 +91,7 @@ vim.lsp.enable("elmls")
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("r_language_server")
 vim.lsp.enable("lua_ls")
+vim.lsp.enable("roc_ls")
 
 vim.opt.complete = ".,w,b,o"
 vim.opt.autocomplete = true
@@ -141,6 +142,7 @@ require("conform").setup({
     javascript = { "prettier" },
     typescript = { "prettier", lsp_format = "fallback" },
     r = { "air", lsp_format = "never" },
+    roc = { "roc", lsp_format = "never" },
     ["*"] = { "trim_whitespace" },
   },
   formatters = {
