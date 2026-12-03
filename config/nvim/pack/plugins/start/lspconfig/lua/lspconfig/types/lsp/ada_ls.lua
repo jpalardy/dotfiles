@@ -1,5 +1,13 @@
 ---@meta
 
+---@class _.lspconfig.settings.ada_ls.Ada.Alire
+---Path to `alr` (`alr.exe` on Windows). Use an absolute path; `~` expands to your home directory. Leave empty to search `PATH`. Reload VS Code after changing this setting manually.
+---
+---```lua
+---default = ""
+---```
+---@field executablePath? string
+
 ---@class _.lspconfig.settings.ada_ls.Ada.ExternalAnnotations
 ---Highlight GNATcoverage external annotations in the editor.
 ---
@@ -19,9 +27,15 @@
 ---@class _.lspconfig.settings.ada_ls.Ada.ProjectView
 ---Show all projects as a flat list instead of a hierarchy in the Project view.
 ---@field flatMode? boolean
+---Choose the layout of the Project view.
+---
+---```lua
+---default = "files"
+---```
+---@field mode? "files"|"units"
 ---Show the object directory as a child of each project in the Project view.
 ---@field showObjectDirectories? boolean
----Show the Ada runtime project and its source files in the Project view.
+---Show Ada runtime sources in the Project view.
 ---@field showRuntimeFiles? boolean
 
 ---@class _.lspconfig.settings.ada_ls.Ada.RangeFormatting
@@ -41,6 +55,7 @@
 ---
 ---If not set in VS Code, this setting takes its value from the [`.als.json`](https://github.com/AdaCore/ada_language_server/blob/master/doc/settings.md) file at the root of the workspace, if that file exists. Otherwise it defaults to `true`.
 ---@field adaFileDiagnostics? true|false
+---@field alire? _.lspconfig.settings.ada_ls.Ada.Alire
 ---Controls whether or not the Ada Language Server should emit diagnostics related to alire into the VS Code Problems view.
 ---
 ---If not set in VS Code, this setting takes its value from the [`.als.json`](https://github.com/AdaCore/ada_language_server/blob/master/doc/settings.md) file at the root of the workspace, if that file exists. Otherwise it defaults to `true`.

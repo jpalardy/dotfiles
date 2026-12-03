@@ -25,18 +25,32 @@
 ---@field path? string
 
 ---@class _.lspconfig.settings.ansiblels.Ansible.Completion
----Toggle alias provider when completing module options.
+---Enables completion suggestions for Ansible files. If disabled, no completion items are offered by this extension.
+---
+---```lua
+---default = true
+---```
+---@field enabled? boolean
+---Toggle alias provider when completing module options. Requires `#ansible.completion.enabled#` to be enabled.
 ---
 ---```lua
 ---default = true
 ---```
 ---@field provideModuleOptionAliases? boolean
----Toggle redirected module provider when completing modules.
+---Toggle redirected module provider when completing modules. Requires `#ansible.completion.enabled#` to be enabled.
 ---
 ---```lua
 ---default = true
 ---```
 ---@field provideRedirectModules? boolean
+
+---@class _.lspconfig.settings.ansiblels.Ansible.Config
+---Path to the `ansible.cfg` file used by the language server for Ansible commands and diagnostics. Supports relative paths and `${workspaceFolder}`.
+---
+---```lua
+---default = ""
+---```
+---@field path? string
 
 ---@class _.lspconfig.settings.ansiblels.Ansible.ExecutionEnvironment.Pull
 ---Specify any additional parameters that should be added to the pull command when pulling an execution environment from a container registry. e.g. `–-tls-verify=false`.
@@ -157,7 +171,7 @@
 ---default = ""
 ---```
 ---@field activationScript? string
----Path to the Python interpreter executable. Particularly important if you are using a Python virtual environment. Leave blank to use Python from PATH.
+---Optional override for the Python interpreter used by Ansible commands and the language server. **Leave blank** and use the status bar or **Ansible: Select Python Environment** so interpreter choice is owned by the Python extension (not written into workspace settings). Supports `~`, `${workspaceFolder}`, and relative paths — prefer **User** scope for per-machine overrides. Does not apply when **Activation Script** is set.
 ---
 ---```lua
 ---default = ""
@@ -199,6 +213,7 @@
 ---@field ansible? _.lspconfig.settings.ansiblels.Ansible.Ansible
 ---@field ansibleNavigator? _.lspconfig.settings.ansiblels.Ansible.AnsibleNavigator
 ---@field completion? _.lspconfig.settings.ansiblels.Ansible.Completion
+---@field config? _.lspconfig.settings.ansiblels.Ansible.Config
 ---@field executionEnvironment? _.lspconfig.settings.ansiblels.Ansible.ExecutionEnvironment
 ---@field lightspeed? _.lspconfig.settings.ansiblels.Ansible.Lightspeed
 ---@field mcpServer? _.lspconfig.settings.ansiblels.Ansible.McpServer

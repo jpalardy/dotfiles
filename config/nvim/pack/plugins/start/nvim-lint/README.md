@@ -149,6 +149,7 @@ Other dedicated linters that are built-in are:
 | [bash][bash]                           | `bash`                 |
 | [bean-check][bean-check]               | `bean_check`           |
 | [biomejs][biomejs]                     | `biomejs`              |
+| [bloc][bloc]                           | `bloc`                 |
 | [blocklint][blocklint]                 | `blocklint`            |
 | [buf_lint][buf_lint]                   | `buf_lint`             |
 | [buildifier][buildifier]               | `buildifier`           |
@@ -213,6 +214,7 @@ Other dedicated linters that are built-in are:
 | [HTML Tidy][12]                        | `tidy`                 |
 | [Inko][17]                             | `inko`                 |
 | [j2lint][j2lint]                       | `j2lint`               |
+| [jactionlint][jactionlint]             | `jactionlint`          |
 | [janet][janet]                         | `janet`                |
 | [joker][joker]                         | `joker`                |
 | [jshint][jshint]                       | `jshint`               |
@@ -688,6 +690,7 @@ vimcats -t -f lua/lint.lua lua/lint/parser.lua > doc/lint.txt
 [checkbashisms]: https://tracker.debian.org/pkg/devscripts
 [checkmake]: https://github.com/mrtazz/checkmake
 [ruff]: https://github.com/astral-sh/ruff
+[jactionlint]: https://github.com/jdx/jactionlint
 [janet]: https://github.com/janet-lang/janet
 [bandit]: https://bandit.readthedocs.io/en/latest/
 [bash]: https://www.gnu.org/software/bash/
@@ -794,3 +797,4 @@ vimcats -t -f lua/lint.lua lua/lint/parser.lua > doc/lint.txt
 [droast]: https://github.com/immanuwell/dockerfile-roast
 [refurb]: https://github.com/dosisod/refurb
 [j2lint]: https://github.com/aristanetworks/j2lint
+[bloc]: https://bloclibrary.dev/

@@ -283,6 +283,7 @@ You can view this list in vim with `:help conform-formatters`
 - [injected](doc/advanced_topics.md#injected-language-formatting-code-blocks) - Format treesitter injected languages.
 - [inko](https://inko-lang.org/) - A language for building concurrent software with confidence
 - [isort](https://github.com/PyCQA/isort) - Python utility / library to sort imports alphabetically and automatically separate them into sections and by type.
+- [jack-format](https://github.com/muaviz/jack-format) - An opinionated code formatter for the Jack programming language (Nand2Tetris).
 - [janet-format](https://github.com/janet-lang/spork) - A formatter for Janet code.
 - [joker](https://github.com/candid82/joker) - Small Clojure interpreter, linter and formatter.
 - [jq](https://github.com/stedolan/jq) - Command-line JSON processor.
@@ -431,6 +432,7 @@ You can view this list in vim with `:help conform-formatters`
 - [xmlformatter](https://github.com/pamoller/xmlformatter) - xmlformatter is an Open Source Python package, which provides formatting of XML documents.
 - [xmllint](http://xmlsoft.org/xmllint.html) - Despite the name, xmllint can be used to format XML files as well as lint them.
 - [xmlstarlet](http://xmlstar.sourceforge.net/) - XMLStarlet is a command-line XML toolkit that can be used to format XML files.
+- [xq](https://github.com/sibprogrammer/xq) - Command-line XML and HTML beautifier and content extractor.
 - [yamlfix](https://github.com/lyz-code/yamlfix) - A configurable YAML formatter that keeps comments.
 - [yamlfmt](https://github.com/google/yamlfmt) - yamlfmt is an extensible command line tool or library to format yaml files.
 - [yapf](https://github.com/google/yapf) - Yet Another Python Formatter.
@@ -440,6 +442,7 @@ You can view this list in vim with `:help conform-formatters`
 - [ziggy](https://github.com/kristoff-it/ziggy) - A data serialization language for expressing clear API messages, config files, etc.
 - [ziggy_schema](https://github.com/kristoff-it/ziggy) - A data serialization language for expressing clear API messages, config files, etc.
 - [zprint](https://github.com/kkinnear/zprint) - Formatter for Clojure and EDN.
+- [zsort](https://github.com/mstdokumaci/zsort) - Sort and group @import declarations in Zig source.
 <!-- /FORMATTERS -->
 
 </details>
@@ -682,6 +685,7 @@ require("conform").formatters.my_formatter = {
 - [injected](doc/formatter_options.md#injected)
 - [prettier](doc/formatter_options.md#prettier)
 - [rustfmt](doc/formatter_options.md#rustfmt)
+- [sqlfluff](doc/formatter_options.md#sqlfluff)
 - [yew-fmt](doc/formatter_options.md#yew-fmt)
 
 <!-- /FORMATTER_OPTIONS -->
