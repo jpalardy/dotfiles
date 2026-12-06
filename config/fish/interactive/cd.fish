@@ -1,20 +1,25 @@
+# save default "cd" as "__cd", for override (next)
+if ! functions -q __cd
+  functions -c cd __cd
+end
+
 function cd
   set -l dst $argv[1]
   # cd to base git directory
   if test "$dst" = "_"
-    set dst $(git rev-parse --show-toplevel)
+    set dst $(git rev-parse --show-toplevel 2>/dev/null)
     if test -n "$dst"
-      builtin cd $dst
+      __cd $dst
     end
     return
   end
   # cd to filepath
   if test -f "$dst"
-    builtin cd (dirname $dst)
+    __cd (dirname $dst)
     return
   end
   # delegate
-  builtin cd $argv
+  __cd $argv
 end
 
 function b
