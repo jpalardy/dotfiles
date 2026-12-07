@@ -27,6 +27,8 @@ set -x MANPAGER "nvim +Man!"
 
 set -x AWKPATH ".:$HOME/dotfiles/lang/awk"
 
+set -x AGE_PQC_REQUIRED YES
+
 #-------------------------------------------------
 # PATHs
 #-------------------------------------------------
