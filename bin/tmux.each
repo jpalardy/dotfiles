@@ -17,6 +17,7 @@ SPEC lines:
 line flags:
   -c  working directory (default: PWD)
   -n  window name (default: basename of dir)
+  -r  reuse previous window
 EOF
 }
 
@@ -31,7 +32,7 @@ exit_suffix() {
 }
 
 open_window() {
-  local mode=$1 dir=$PWD name='' opt cmd win
+  local mode=$1 dir=$PWD name='' reuse=0 opt cmd win
   shift
 
   case $mode in
@@ -40,10 +41,11 @@ open_window() {
   esac
 
   OPTIND=1
-  while getopts c:n: opt; do
+  while getopts c:n:r opt; do
     case $opt in
       c) dir=${OPTARG/#\~/$HOME} ;;
       n) name=$OPTARG ;;
+      r) reuse=1 ;;
       *) usage; return 2 ;;
     esac
   done
@@ -57,8 +59,10 @@ open_window() {
     return 2
   fi
 
-  win=$(tmux new-window -P -F '#{window_id}' -c "$dir") || return 1
-  tmux rename-window -t "$win" "${name:-$(basename "$dir")}" || return 1
+  if [[ $reuse == 0 ]]; then
+    win=$(tmux new-window -P -F '#{window_id}' -c "$dir") || return 1
+    tmux rename-window -t "$win" "${name:-$(basename "$dir")}" || return 1
+  fi
 
   if [[ -n $cmd ]]; then
     tmux send-keys -t "$win" -l "$cmd" </dev/null
