@@ -143,12 +143,24 @@ require("conform").setup({
     typescript = { "prettier", lsp_format = "fallback" },
     r = { "air", lsp_format = "never" },
     roc = { "roc", lsp_format = "never" },
-    ["*"] = { "trim_whitespace" },
+    ["*"] = { "trim_whitespace", "squeeze_blank_lines" },
   },
   formatters = {
     prettier_html = {
       inherit = "prettier",
       args = { "--stdin-filepath", "$FILENAME", "--print-width", "300" },
+    },
+    squeeze_blank_lines = {
+      ---@diagnostic disable-next-line: unused-local
+      format = function(self, ctx, lines, callback)
+        local out_lines = {}
+        for _, line in ipairs(lines) do
+          if line ~= "" or out_lines[#out_lines] ~= "" then
+            table.insert(out_lines, line)
+          end
+        end
+        callback(nil, out_lines)
+      end,
     },
   },
   default_format_opts = {

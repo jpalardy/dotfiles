@@ -50,23 +50,6 @@ end)
 vim.keymap.set({ "n", "x" }, ",v", ":v/<C-r>//d<CR>", { silent = true })
 vim.keymap.set({ "n", "x" }, ",d", ":g/<C-r>//d<CR>", { silent = true })
 
--- run a cmd, trying to restore modified state
-local function preserve(command)
-  local hlsearch_active = vim.v.hlsearch == 1
-  local saved_search = vim.fn.getreg("/")
-  local cursor = vim.api.nvim_win_get_cursor(0)
-  vim.cmd(command)
-  pcall(vim.api.nvim_win_set_cursor, 0, cursor)
-  if hlsearch_active then
-    vim.fn.setreg("/", saved_search)
-  end
-end
-
--- empty line trim
-vim.keymap.set("n", "_B", function()
-  preserve("g/\\_^\\n\\{2,}/d")
-end)
-
 -- splits
 vim.keymap.set("n", "\\<left>", ":leftabove vnew<CR>")
 vim.keymap.set("n", "\\<right>", ":rightbelow vnew<CR>")
