@@ -25,6 +25,13 @@ function __fzf_contextual
     echo "go install golang.org/x/tools/gopls@latest"
   end
 
+  # zig
+  if [ -e "main.zig" ]
+    echo "zig run main.zig"
+    echo "ls *.zig | entr -c -s 'ding zig run main.zig'"
+    echo "ls *.zig | entr -c -s 'ding zig test main.zig'"
+  end
+
   # elixir
   if [ -e "mix.exs" ]
     echo "mix deps.get"
