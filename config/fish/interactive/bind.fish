@@ -12,6 +12,8 @@ bind escape,w fzf-warp
 
 # open vim, with esc-h
 bind escape,h 'commandline -r "vim -c FPScratchyH"; commandline -f execute'
+# open vim, with esc-/
+bind escape,/ 'commandline -r "vim -c \"Telescope live_grep\""; commandline -f execute'
 
 # insert last command-line $(...)
 bind escape,` 'commandline -i "\$($history[1])"'
